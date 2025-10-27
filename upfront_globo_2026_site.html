@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Upfront Globo 2026 - Demo</title>
+  <style>
+    /* Reset & base */
+    :root{
+      --bg1:#ff2b2b; --bg2:#7b1bff; --accent:#ffffff; --muted:rgba(255,255,255,0.6);
+      --card-bg: linear-gradient(90deg,#2e90ff,#7b1bff);
+      --radius:28px;
+      --nav-height:72px;
+      --max-width:1200px;
+      --primary-font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:var(--primary-font);color:#111}
+    a{color:inherit;text-decoration:none}
+
+    /* Header */
+    header{height:var(--nav-height);display:flex;align-items:center;justify-content:space-between;padding:12px 28px;border-bottom:1px solid #eee;position:sticky;top:0;background:rgba(255,255,255,0.96);z-index:40}
+    .logo{font-weight:700;letter-spacing:1px;display:flex;align-items:center;gap:10px}
+    .logo img{height:28px}
+    nav{display:flex;gap:20px;align-items:center}
+    nav a{padding:8px 10px;border-radius:8px;color:#333}
+    nav a.active{color:#1a73e8;border-bottom:3px solid #1a73e8}
+    .cta{background:#fff;border:1px solid #ddd;padding:8px 12px;border-radius:10px}
+
+    /* Hero / Carousel */
+    .hero-wrap{position:relative;overflow:hidden}
+    .carousel{height:520px;display:flex;align-items:center;justify-content:center}
+    .slide{position:absolute;inset:0;display:flex;align-items:center;padding:48px;transition:opacity .6s ease,transform .6s ease;opacity:0;transform:translateX(30px)}
+    .slide.active{opacity:1;transform:translateX(0)}
+    .slide .content{max-width:640px;color:white}
+    .slide h1{font-size:48px;line-height:1.02;margin:0 0 18px;font-weight:700}
+    .slide p{margin:0 0 18px;color:rgba(255,255,255,0.9)}
+    .btn{display:inline-block;background:rgba(255,255,255,0.95);color:#333;padding:10px 16px;border-radius:12px;font-weight:600}
+
+    .hero-image{position:absolute;right:40px;bottom:0;top:0;width:420px;pointer-events:none;background-size:cover;background-position:center;}
+
+    /* arrows */
+    .arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.15);backdrop-filter:blur(4px);cursor:pointer}
+    .arrow.left{left:18px}
+    .arrow.right{right:18px}
+    .arrow svg{width:20px;height:20px;fill:#fff}
+
+    /* indicators */
+    .indicators{display:flex;gap:12px;justify-content:center;padding:22px}
+    .dot{width:44px;height:8px;border-radius:8px;background:#eee}
+    .dot.active{background:linear-gradient(90deg,#6BB3FF,#7b1bff)}
+
+    /* countdown card */
+    .countdown-wrap{display:flex;justify-content:center;padding:56px 20px}
+    .count-card{width:80%;max-width:920px;border-radius:28px;padding:28px;background:var(--card-bg);color:white;box-shadow:0 6px 30px rgba(32,32,66,0.12);text-align:center}
+    .count-card p{margin:0 0 12px}
+    .countdown{display:inline-flex;gap:14px;background:rgba(255,255,255,0.12);padding:12px 18px;border-radius:18px}
+    .countdown .seg{min-width:56px;padding:8px 6px;border-radius:10px;background:rgba(255,255,255,0.12)}
+    .seg .num{font-weight:700}
+    .seg .label{display:block;font-size:12px;color:rgba(255,255,255,0.85)}
+
+    /* sections */
+    main{padding:36px 20px}
+    section{max-width:var(--max-width);margin:24px auto;padding:28px;background:#fff;border-radius:12px}
+
+    /* responsive */
+    @media(max-width:900px){
+      .slide h1{font-size:34px}
+      .hero-image{display:none}
+      .carousel{height:360px}
+    }
+    @media(max-width:520px){
+      nav{display:none}
+      header{padding:12px}
+      .slide{padding:22px}
+      .slide h1{font-size:28px}
+      .count-card{width:95%}
+    }
+
+    /* footer */
+    footer{padding:28px;text-align:center;color:#666}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='28'><text x='0' y='18' font-family='Inter, Arial' font-size='16' font-weight='700'>upfront <tspan font-weight='400'>globo</tspan> 2026</text></svg>" alt="logo">
+    </div>
+    <nav>
+      <a href="#vitrine" class="nav-link active">Vitrine</a>
+      <a href="#insights" class="nav-link">Insights</a>
+      <a href="#sobre" class="nav-link">Sobre</a>
+    </nav>
+    <div class="cta">Entrar</div>
+  </header>
+
+  <!-- HERO / CAROUSEL -->
+  <div class="hero-wrap">
+    <div class="carousel" id="carousel">
+      <!-- slide 1 -->
+      <div class="slide active" data-index="0" style="background:linear-gradient(90deg,#ff2b2b 0%, #7b1bff 55%);">
+        <div class="content">
+          <h1>Descubra as melhores oportunidades do Upfront Globo 2026</h1>
+          <p>Conecte sua marca às principais telas do Brasil — conteúdo, esportes e streaming.</p>
+          <a class="btn" id="confiraBtn">Confira</a>
+        </div>
+      </div>
+
+      <!-- slide 2 -->
+      <div class="slide" data-index="1" style="background:linear-gradient(90deg,#3a7bd5,#00d2ff);">
+        <div class="content">
+          <h1>Planos sob medida para cada audiência</h1>
+          <p>Formatos inovadores e opções de integração para maximizar resultados.</p>
+          <a class="btn" href="#insights">Saiba Mais</a>
+        </div>
+      </div>
+
+      <!-- slide 3 -->
+      <div class="slide" data-index="2" style="background:linear-gradient(90deg,#7b1bff,#ff6b6b);">
+        <div class="content">
+          <h1>Impacto que gera conversa</h1>
+          <p>Campanhas que viram pauta e impulsionam vendas e reconhecimento.</p>
+          <a class="btn" href="#sobre">Veja Casos</a>
+        </div>
+      </div>
+
+      <!-- decorative hero image (replace with your image) -->
+      <div class="hero-image" id="heroImg" style="background-image:url('assets/hero.jpg');border-top-left-radius:200px 80px;border-bottom-left-radius:200px 80px;border-top-right:0;border-bottom-right:0;box-shadow:inset 0 0 0 8px rgba(255,255,255,0.6);"></div>
+
+      <div class="arrow left" id="prevBtn" aria-label="Anterior">
+        <svg viewBox="0 0 24 24"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"></path></svg>
+      </div>
+      <div class="arrow right" id="nextBtn" aria-label="Próximo">
+        <svg viewBox="0 0 24 24"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z"></path></svg>
+      </div>
+    </div>
+
+    <div class="indicators" id="indicators">
+      <div class="dot active" data-i="0"></div>
+      <div class="dot" data-i="1"></div>
+      <div class="dot" data-i="2"></div>
+    </div>
+  </div>
+
+  <!-- countdown -->
+  <div class="countdown-wrap">
+    <div class="count-card">
+      <p style="font-weight:700">Não perca tempo! Garanta já a presença da sua marca nas telas da Globo em 2026</p>
+      <div class="countdown" id="countdown">
+        <div class="seg"><div class="num" id="days">--</div><div class="label">dias</div></div>
+        <div class="seg"><div class="num" id="hours">--</div><div class="label">horas</div></div>
+        <div class="seg"><div class="num" id="mins">--</div><div class="label">min</div></div>
+        <div class="seg"><div class="num" id="secs">--</div><div class="label">seg</div></div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section id="vitrine">
+      <h2>Vitrine</h2>
+      <p>Conteúdo de destaque — carrossel, chamadas e ofertas.</p>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:14px">
+        <button class="btn" onclick="alert('Ação: Solicitar contato comercial')">Quero Anunciar</button>
+        <button class="btn" onclick="document.location.href='#insights'">Ver Insights</button>
+      </div>
+    </section>
+
+    <section id="insights">
+      <h2>Insights</h2>
+      <p>Relatórios, dados de audiência e recomendações para campanhas</p>
+      <article style="margin-top:12px">
+        <h3>Relatório de audiência 2025</h3>
+        <p>Resumo executivo com dados de reach, share e crescimento por plataforma.</p>
+        <button class="btn" onclick="downloadReport()">Baixar relatório (PDF)</button>
+      </article>
+    </section>
+
+    <section id="sobre">
+      <h2>Sobre</h2>
+      <p>Informações institucionais e casos de sucesso.</p>
+      <div style="margin-top:12px">
+        <button class="btn" onclick="openCase('case1')">Ver Caso: Campanha X</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © Upfront Globo 2026 — Demo criada com HTML/CSS/JS
+  </footer>
+
+  <script>
+    // CAROUSEL logic
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const dots = Array.from(document.querySelectorAll('.dot'));
+    let idx = 0;
+    const setSlide = i => {
+      slides.forEach(s=>s.classList.remove('active'));
+      dots.forEach(d=>d.classList.remove('active'));
+      slides[i].classList.add('active');
+      dots[i].classList.add('active');
+      idx = i;
+    }
+    document.getElementById('nextBtn').addEventListener('click',()=>setSlide((idx+1)%slides.length));
+    document.getElementById('prevBtn').addEventListener('click',()=>setSlide((idx-1+slides.length)%slides.length));
+    dots.forEach(d=>d.addEventListener('click',e=>setSlide(Number(e.currentTarget.dataset.i))));
+    // auto rotate
+    let rot = setInterval(()=>setSlide((idx+1)%slides.length),6000);
+    // pause on hover
+    document.getElementById('carousel').addEventListener('mouseenter',()=>clearInterval(rot));
+    document.getElementById('carousel').addEventListener('mouseleave',()=>rot = setInterval(()=>setSlide((idx+1)%slides.length),6000));
+
+    // nav links smooth scroll + active state
+    document.querySelectorAll('.nav-link').forEach(link=>{
+      link.addEventListener('click', (e)=>{
+        e.preventDefault();
+        document.querySelectorAll('.nav-link').forEach(n=>n.classList.remove('active'));
+        link.classList.add('active');
+        const id = link.getAttribute('href');
+        document.querySelector(id).scrollIntoView({behavior:'smooth',block:'start'});
+      })
+    });
+
+    // 'Confira' button scroll to insights
+    document.getElementById('confiraBtn').addEventListener('click', ()=>{
+      document.querySelector('#insights').scrollIntoView({behavior:'smooth'});
+    });
+
+    // Countdown timer (set your target date below)
+    const targetDate = new Date('2026-03-01T10:00:00');
+    function updateCountdown(){
+      const now = new Date();
+      let diff = Math.max(0, Math.floor((targetDate - now)/1000));
+      const days = Math.floor(diff/86400); diff%=86400;
+      const hours = Math.floor(diff/3600); diff%=3600;
+      const mins = Math.floor(diff/60); const secs = diff%60;
+      document.getElementById('days').textContent = String(days).padStart(2,'0');
+      document.getElementById('hours').textContent = String(hours).padStart(2,'0');
+      document.getElementById('mins').textContent = String(mins).padStart(2,'0');
+      document.getElementById('secs').textContent = String(secs).padStart(2,'0');
+    }
+    updateCountdown(); setInterval(updateCountdown,1000);
+
+    // Download fake PDF (generates a small blob)
+    function downloadReport(){
+      const blob = new Blob(["Relatório de audiência - Demo\n\nConteúdo demonstrativo."],{type:'application/pdf'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'relatorio_demo.pdf'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    }
+
+    // Open case modal (simple)
+    function openCase(id){
+      alert('Abrindo caso: '+id+'\n\n(este é um demo; substitua por modal ou página dedicada)');
+    }
+
+    // small helper: let user drop a hero image file onto the hero to replace it
+    const hero = document.getElementById('heroImg');
+    hero.addEventListener('dragover',e=>e.preventDefault());
+    hero.addEventListener('drop',async e=>{
+      e.preventDefault();
+      const f = e.dataTransfer.files[0];
+      if(!f) return alert('Arquivo não reconhecido');
+      const url = URL.createObjectURL(f);
+      hero.style.backgroundImage = `url(${url})`;
+    });
+
+    // keyboard navigation for carousel
+    window.addEventListener('keydown', e=>{
+      if(e.key==='ArrowRight') setSlide((idx+1)%slides.length);
+      if(e.key==='ArrowLeft') setSlide((idx-1+slides.length)%slides.length);
+    });
+
+  </script>
+</body>
+</html>
